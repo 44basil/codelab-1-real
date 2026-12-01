@@ -16,7 +16,7 @@ int main(){
     int fastestTime = 0;
     string fastestDay;
 
-    //Gets user inputs
+    //Gets user inputs for pace times for each day of the week, checks the inputs are valid
 
     cout << "Enter your pace time for each day of the week, measured in minutes and seconds (e.g Monday: 8.12): " << endl;
     for (int i = 0; i < 7; i++) {
@@ -25,8 +25,7 @@ int main(){
         
         int minutes = (int)paceTimes[i];
         int seconds = (int)((paceTimes[i] - minutes) * 100);
-        totalSeconds += (minutes * 60) + seconds;
-
+       
         while (seconds < 0 || seconds >= 60) {
             cout << "Invalid input. Please enter a valid pace time in the correct format (e.g 8.12): ";
             cin >> paceTimes[i];
@@ -34,21 +33,23 @@ int main(){
             seconds = (int)((paceTimes[i] - minutes) * 100);
         }
 
+//Calculates the total seconds for each day, checks if the pace time is under 7 minutes 30 seconds, and finds the fastest time and day
 
         int currentSeconds = (minutes * 60) + seconds;
         totalSeconds += currentSeconds;
 
         if (currentSeconds < 450) {
             daysUnderTarget++;
-            cout << days[i] << "'s run was completed within your target of 7 minutes and 30 seconds. Great work!" << endl;
         }
-
         if (i == 0 || currentSeconds < fastestTime) {
             fastestTime = currentSeconds;
             fastestDay = days[i];
 
-            cout << "\nYou completed " << daysUnderTarget << " runs under 7 minutes 30 seconds." << endl;
+        }
+    }    
 
+
+    //Displays information like number of days the run was completed within the target time, and the fastest time and day it was achieved
             cout << "\nNumber of runs completed under 7 minutes 30 seconds: " << daysUnderTarget << " out of 7." << endl;
 
         if (daysUnderTarget == 0) {
@@ -58,10 +59,27 @@ int main(){
             cout << "Great work! All seven runs were finished in under 7 minutes 30 seconds." << endl;
         }
         else {
-            cout << "Nice one! " << daysUnderTarget << " runs were finished in under 7 minutes 30 seconds this week." << endl;
+            cout << daysUnderTarget << " runs were finished in under 7 minutes 30 seconds this week." << endl;
         }
+
+        cout << "\nDays with pace times under 7 minutes 30 seconds: " << endl;
+
+        for (int i = 0; i < 7; i++) {
+            int minutes = (int) paceTimes[i];
+            int seconds = (int)((paceTimes[i] - minutes) * 100);
+
+            if ((minutes * 60) + seconds < 450) {
+                cout << days[i] << endl;
+            }
         }
-    }
+       
+
+    //Displays the fastest time and day it was achieved
+
+    cout << "\nYour fastest run was on " << fastestDay << ". You had a time of " << (fastestTime / 60) << " minutes and " << (fastestTime % 60) << " seconds." << endl;
+
+
+    //Calculates average pace throughout the week
 
     averageSeconds = totalSeconds / 7;
 

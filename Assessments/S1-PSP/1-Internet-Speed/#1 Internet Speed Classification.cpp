@@ -18,11 +18,11 @@ void classificationTable() {
     cout << "This internet speed classification program is measured in Mbps (Megabits per second)." << endl;
     cout << "| Download speed | Descriptor |" << endl;
     cout << "|----------------|-----------------|" << endl;
-    cout << "| 0 to 5 | Very slow broadband ----|" << endl;
-    cout << "| 5 to 25 | Basic broadband |" << endl;
-    cout << "| 26 to 49 | Standard broadband |" << endl;
+    cout << "| 0 to 4 | Very slow broadband ----|" << endl;
+    cout << "| 5 to 24 | Basic broadband |" << endl;
+    cout << "| 25 to 49 | Standard broadband |" << endl;
     cout << "| 50 to 99 | Fast broadband |" << endl;
-    cout << "| 101 to 499 | Superfast broadband |" << endl;
+    cout << "| 100 to 499 | Superfast broadband |" << endl;
     cout << "| 500 to 999 | Ultrafast broadband |" << endl;
     cout << "| 1000+ | Gigabit broadband |" << endl;
 }
@@ -34,13 +34,13 @@ int main() {
 
 // If and else statements classify the internet speed based on the user input and outputs the relative broadband speed
 
-    if (speed >= 0 && speed <= 5) {
+    if (speed >= 0 && speed <= 4) {
         cout << "Your internet speed is classified as: Very slow broadband" << endl;
     }
-    else if (speed >= 6 && speed <= 25) {
+    else if (speed >= 5 && speed <= 24) {
         cout << "Your internet speed is classified as: Basic broadband" << endl;
     }
-    else if (speed >= 26 && speed <= 49) {
+    else if (speed >= 25 && speed <= 49) {
         cout << "Your internet speed is classified as: Standard broadband" << endl;
     }
     else if (speed >= 50 && speed <= 99) {
@@ -55,6 +55,9 @@ int main() {
     else if (speed >= 1000) {
         cout << "Your internet speed is classified as: Gigabit broadband" << endl;
     }
+
+//Checks for invalid input and prompts user to enter a correct input
+
     else {
         cout << "Invalid input. Please enter a positive number." << endl;
     }
