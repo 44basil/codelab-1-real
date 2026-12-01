@@ -2,6 +2,8 @@
 #include <string>
 using namespace std;
 
+//Initialise the main function
+
 int main(){
 
     //Arrays store days of the week and the pace time for each day
@@ -38,7 +40,7 @@ int main(){
 
         if (currentSeconds < 450) {
             daysUnderTarget++;
-            cout << days[i] << "was completed within your target of 7 minutes and 30 seconds. Great work!" << endl;
+            cout << days[i] << "'s run was completed within your target of 7 minutes and 30 seconds. Great work!" << endl;
         }
 
         if (i == 0 || currentSeconds < fastestTime) {
